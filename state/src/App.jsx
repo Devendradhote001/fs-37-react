@@ -4,6 +4,8 @@ const App = () => {
   console.log("app rendering...");
   let [count, setCount] = useState(0);
 
+  
+
   return (
     <div className="flex justify-center items-center h-screen">
       <div className="bg-orange-600 p-25 flex justify-center items-center flex-col gap-10">
