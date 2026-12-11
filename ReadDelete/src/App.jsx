@@ -12,14 +12,14 @@ const App = () => {
     setProductsData(products);
   };
 
+  let handleDelete = (id) => {
+    let newArr = productsData.filter((val) => val.id !== id);
+    setProductsData(newArr);
+  };
+
   useEffect(() => {
     getProducts();
   }, []);
-
-  let handleDelete = (id) => {
-    let res = productsData.filter((val) => val.id !== id);
-    setProductsData(res);
-  };
 
   return (
     <div className="p-3 flex flex-wrap gap-4 bg-black text-white">

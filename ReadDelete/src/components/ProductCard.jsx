@@ -1,8 +1,6 @@
 import React from "react";
 
 const ProductCard = ({ product, handleDelete }) => {
-  console.log("product");
-
   return (
     <div className="border w-40 flex flex-col gap-2 rounded-xl p-3 h-fit border-white">
       <img
