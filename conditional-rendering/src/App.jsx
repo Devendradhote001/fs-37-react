@@ -4,7 +4,7 @@ import Login from "./components/Login";
 
 const App = () => {
   const [toggle, setToggle] = useState(true);
-  console.log(toggle)
+
 
   return (
     <div
