@@ -1,64 +1,86 @@
-import React, { use, useState } from 'react'
+import React, { useState } from "react";
 
-const Register = ({setToggle}) => {
+const Register = ({ setToggle }) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
-const [formData, setFormData] = useState({})
+  console.log("formdata->", formData);
 
-console.log("formdata->", formData)
-
-let handleChange = (e) => {
-  setFormData({...formData, [e.target.name] : e.target.value})
-}
-
-
+  const handleChange = (e) => {
+    let { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
 
   return (
-    <div className=' flex flex-col items-center'>
-        <h1>Registration Form</h1>
-      <form className='flex flex-col gap-3 rounded-xl border border-gray-300 p-6 bg-whites shadow-lg' action="">
+    <div className=" flex flex-col items-center">
+      <h1>Registration Form</h1>
+      <form
+        className="flex flex-col gap-3 rounded-xl border border-gray-300 p-6 bg-whites shadow-lg"
+        action=""
+      >
+        <input
+          value={formData.name}
+          name="name"
+          onChange={handleChange}
+          className="p-2 rounded outline-none border border-gray-300"
+          type="text"
+          placeholder="Name"
+        />
 
+        <input
+          value={formData.email}
+          name="email"
+          onChange={handleChange}
+          className="p-2 rounded outline-none border border-gray-300"
+          type="text"
+          placeholder="email"
+        />
 
-        <input name='name' onChange={handleChange}  className='p-2 rounded outline-none border border-gray-300' type="text" placeholder='Name' />
+        <input
+          value={formData.password}
+          name="password"
+          onChange={handleChange}
+          className="p-2 rounded outline-none border border-gray-300"
+          type="text"
+          placeholder="Password"
+        />
 
-
-        <input name='email' onChange={handleChange}  className='p-2 rounded outline-none border border-gray-300' type="text" placeholder='email' />
-
-
-        <input name='password' onChange={handleChange}  className='p-2 rounded outline-none border border-gray-300' type="text" placeholder='Password' />
-
-        <input name='DOB' onChange={handleChange} type="text" placeholder='DOB' />
-
-
-        <button className='p-2 bg-blue-600 text-white rounded'>Register</button>
-        <p className='text-sm'>Already have an account? <span onClick={() => setToggle((prev) => !prev )} className='text-blue-600 cursor-pointer'>Login here</span></p>
+        <button className="p-2 bg-blue-600 text-white rounded">Register</button>
+        <p className="text-sm">
+          Already have an account?{" "}
+          <span
+            onClick={() => setToggle((prev) => !prev)}
+            className="text-blue-600 cursor-pointer"
+          >
+            Login here
+          </span>
+        </p>
       </form>
 
       <h1>Name - {formData.name}</h1>
       <h1>Email - {formData.email}</h1>
       <h1>Password - {formData.password}</h1>
-
     </div>
-  )
-}
-
+  );
+};
 
 // immutable
 // mutable
 
-export default Register
-
-
+export default Register;
 
 // Form Handling
 
 // 1. Brute force Approach - multiple use state
 
-
-
-
-
-
 // 2. Better Approach - single usestate
 // 3. Optimised approach - single usestate with single
 //  handle function
+
+
+
+
 // 4. Dependent Approach - Npm package(RHF) approach
