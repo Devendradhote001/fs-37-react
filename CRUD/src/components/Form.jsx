@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const Form = () => {
+const Form = ({ setUsersData, updateUserData }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     url: "",
   });
 
-  const [usersData, setUsersData] = useState([]);
-  console.log("usersData->", usersData);
+  console.log(formData);
+
+  useEffect(() => {
+    if (!updateUserData) return;
+    setFormData(updateUserData);
+  }, [updateUserData]);
 
   let handleChange = (e) => {
     let { name, value } = e.target;
@@ -19,7 +23,7 @@ const Form = () => {
   let handleSubmit = (e) => {
     e.preventDefault();
 
-    setUsersData([...usersData, formData]);
+    setUsersData((prev) => [...prev, formData]);
     setFormData({
       name: "",
       email: "",
