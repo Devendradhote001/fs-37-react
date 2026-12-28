@@ -9,7 +9,10 @@ const UserCard = ({ user, handleDelete, index, handleUpdate }) => {
       <h1>{user.email}</h1>
 
       <div className="w-full mt-4 flex justify-between">
-        <button onClick={() => handleUpdate(index)} className="p-2 bg-yellow-700 text-white rounded cursor-pointer">
+        <button
+          onClick={() => handleUpdate(index)}
+          className="p-2 bg-yellow-700 text-white rounded cursor-pointer"
+        >
           Edit
         </button>
         <button

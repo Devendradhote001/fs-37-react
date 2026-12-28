@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 
-const Form = ({ setUsersData, updateUserData }) => {
+const Form = ({
+  setUsersData,
+  setUpdateUserData,
+  updateUserData,
+  editIndex,
+  setEditIndex,
+  usersData,
+}) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +30,24 @@ const Form = ({ setUsersData, updateUserData }) => {
   let handleSubmit = (e) => {
     e.preventDefault();
 
-    setUsersData((prev) => [...prev, formData]);
+    if (editIndex !== null) {
+      setUsersData((prev) => {
+        let arr = prev.map((val, index) => 
+          index === editIndex ? formData : val
+        );
+
+        localStorage.setItem("usersData", JSON.stringify(arr));
+        return arr;
+      });
+
+      setUpdateUserData(null);
+      setEditIndex(null);
+    } else {
+      let arr = [...usersData, formData];
+      setUsersData(arr);
+      localStorage.setItem("usersData", JSON.stringify(arr));
+    }
+
     setFormData({
       name: "",
       email: "",
